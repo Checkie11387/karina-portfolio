@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Karina</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='16' y='16' dominant-baseline='central' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23fff'>K</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── Navigation ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.6rem 3.5rem;
+    }
+
+    .nav-logo {
+      font-family: 'Viaoda Libre', serif;
+      font-size: 1.35rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.8rem;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 0.45;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 200;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: #fff;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ─── Page Header ────────────────────────────────────── */
+    .page-header {
+      padding: 9.5rem 2rem 5rem;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Viaoda Libre', serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      color: #fff;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+    }
+
+    .page-header .subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.38);
+      margin-top: 1rem;
+      animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+    }
+
+    /* ─── Bio Section ────────────────────────────────────── */
+    .bio-section {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 2rem 8rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 5.5rem;
+      align-items: start;
+    }
+
+    /* Headshot */
+    .headshot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 6rem;
+    }
+
+    .headshot {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .headshot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(100%);
+    }
+
+    .headshot-label {
+      margin-top: 1.6rem;
+      text-align: center;
+    }
+
+    .headshot-label .name {
+      font-family: 'Viaoda Libre', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      letter-spacing: 0.04em;
+      display: block;
+    }
+
+    .headshot-label .role {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Bio Text */
+    .bio-text {
+      padding-top: 0.25rem;
+    }
+
+    .bio-text .eyebrow {
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 1.6rem;
+      display: block;
+    }
+
+    .bio-text h2 {
+      font-family: 'Viaoda Libre', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .bio-text p {
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 2;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.015em;
+    }
+
+    .bio-text p + p {
+      margin-top: 1.6rem;
+    }
+
+    /* ─── Testimonial ────────────────────────────────────── */
+    .testimonial {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 7rem 2rem 7.5rem;
+      text-align: center;
+    }
+
+    .testimonial blockquote {
+      font-family: 'Pinyon Script', cursive;
+      font-style: italic;
+      font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+      color: #fff;
+      line-height: 1.55;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .testimonial cite {
+      display: block;
+      margin-top: 2.4rem;
+      font-style: normal;
+      font-weight: 300;
+      font-size: 0.67rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ─── Footer ─────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2.2rem 2rem;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.28);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Reveal (scroll-triggered) ─────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page-header h1, .page-header .subtitle { animation: none; opacity: 1; transform: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ─── Responsive ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 1.3rem 1.5rem; }
+
+      .hamburger { display: flex; }
+
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.8rem;
+        transform: translateX(100%);
+        transition: transform 0.38s cubic-bezier(0.77, 0, 0.175, 1);
+        z-index: 150;
+      }
+
+      .nav-links.open { transform: translateX(0); }
+
+      .nav-links a {
+        font-size: 0.82rem;
+        letter-spacing: 0.22em;
+      }
+
+      .bio-section {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding-bottom: 6rem;
+      }
+
+      .headshot-wrap {
+        position: static;
+        align-items: center;
+      }
+
+      .headshot {
+        width: 220px;
+        height: 220px;
+      }
+
+      .testimonial {
+        padding: 5rem 1.5rem 5.5rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      nav { padding: 1.1rem 1.25rem; }
+
+      .page-header {
+        padding: 7.5rem 1.5rem 3.5rem;
+      }
+
+      .bio-section {
+        padding: 0 1.5rem 5rem;
+      }
+
+      .headshot {
+        width: 190px;
+        height: 190px;
+      }
+
+      .testimonial {
+        padding: 4rem 1.5rem 4.5rem;
+      }
+    }
+    /* ─── Scroll-to-top ─────────────────────────────────── */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.25s ease;
+    }
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .scroll-top:hover { transform: translateY(-3px); }
+    .scroll-top svg {
+      width: 14px;
+      height: 14px;
+      stroke: #000;
+      fill: none;
+      stroke-width: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────── -->
+  <nav>
+    <a class="nav-logo" href="index.html">Karina</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Page Header ─────────────────────────────────────── -->
+  <header class="page-header">
+    <h1>About</h1>
+    <p class="subtitle">The Photographer</p>
+  </header>
+
+  <!-- ── Bio Section ─────────────────────────────────────── -->
+  <section class="bio-section">
+
+    <!-- Headshot -->
+    <div class="headshot-wrap reveal">
+      <div class="headshot">
+        <!-- Replace src with your own portrait -->
+        <img
+          src="https://picsum.photos/seed/karina-portrait/560/560"
+          alt="Portrait of Karina"
+        >
+      </div>
+      <div class="headshot-label">
+        <span class="name">Karina</span>
+        <span class="role">Wedding Photographer</span>
+      </div>
+    </div>
+
+    <!-- Bio Text -->
+    <div class="bio-text reveal">
+      <span class="eyebrow">Her Story</span>
+      <h2>Quiet observer.<br>Honest witness.</h2>
+      <p>
+        Born with an eye for the unscripted, Karina has spent over a decade documenting
+        weddings across Europe and North America. Her approach is rooted in quiet observation —
+        she moves through each day as a guest with a camera, building trust with couples so that
+        by the time the light falls just right, nothing feels posed. Her documentary instincts
+        are paired with a formal training in fine art photography, giving her work an intimate
+        yet timeless quality that holds up long after the day is over.
+      </p>
+      <p>
+        Every engagement begins with a conversation — about the venue, the light, the people
+        who matter most to you. Karina believes that the best wedding photographs are not made
+        during the first dance or the cake cutting, but in the spaces between: a grandmother
+        adjusting a veil, a father's quiet exhale before the ceremony begins. She works alone,
+        carries two cameras, and delivers every final collection printed on archival paper.
+        From the moment you reach out to the morning you receive your album, her commitment
+        is total.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ── Testimonial ──────────────────────────────────────── -->
+  <section class="testimonial">
+    <blockquote class="reveal">
+      "Karina didn't just photograph our wedding —<br>
+      she preserved the feeling of it entirely."
+    </blockquote>
+    <cite class="reveal">— Sophie &amp; Thomas &nbsp;&middot;&nbsp; Lake Como, 2025</cite>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────────── -->
+  <footer>
+    <p>&copy; 2026 Karina &nbsp;&middot;&nbsp; All rights reserved</p>
+  </footer>
+
+  <!-- ── Mobile nav toggle ────────────────────────────────── -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.filter(e => e.isIntersecting).forEach((entry, i) => {
+        entry.target.style.transitionDelay = `${i * 0.1}s`;
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top">
+    <svg viewBox="0 0 14 14" aria-hidden="true">
+      <polyline points="2,10 7,4 12,10"/>
+    </svg>
+  </button>
+
+  <script>
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
